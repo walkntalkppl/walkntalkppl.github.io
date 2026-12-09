@@ -522,3 +522,34 @@ body {
 .rt-name   { font-family: var(--font-serif); font-size: 13px; font-weight: 600; margin-bottom: 3px; }
 .rt-period { font-size: 10px; color: var(--text-muted); margin-bottom: 6px; }
 .rt-path   { font-size: 10px; color: #66667a; line-height: 1.6; max-width: 200px; word-break: break-word; }
+
+/* ─── Mobile ─────────────────────────────────── */
+@media (max-width: 600px) {
+  #site-header {
+    top: 18px;
+    left: 16px;
+  }
+
+  /* 헤더와 겹치지 않도록 루트 패널을 헤더 아래로 */
+  #routes-panel {
+    top: 76px;
+    right: 12px;
+    min-width: 0;
+    max-width: calc(100vw - 24px);
+  }
+
+  #site-footer {
+    left: 12px;
+    right: 12px;
+    bottom: 26px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 12px;
+    border-radius: var(--radius);
+    padding: 8px 14px;
+  }
+  #region-legend { gap: 10px; }
+  .footer-divider { display: none; }
+
+  #site-copyright { bottom: 8px; font-size: 9px; }
+}

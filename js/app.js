@@ -12,10 +12,18 @@ const map = L.map('map', {
   maxBoundsViscosity: 1.0
 });
 
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com">CARTO</a>',
-  subdomains: 'abcd',
+// CARTO basemaps는 이제 API 키 없이 "API KEY REQUIRED" 타일만 반환하므로
+// 키가 필요 없는 Esri Dark Gray Canvas(배경 + 라벨)로 교체
+const ESRI_TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas';
+L.tileLayer(`${ESRI_TILES}/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}`, {
+  attribution: 'Tiles &copy; <a href="https://www.esri.com">Esri</a> &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
   maxZoom: 19,
+  maxNativeZoom: 16,
+  noWrap: true
+}).addTo(map);
+L.tileLayer(`${ESRI_TILES}/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, {
+  maxZoom: 19,
+  maxNativeZoom: 16,
   noWrap: true
 }).addTo(map);
 

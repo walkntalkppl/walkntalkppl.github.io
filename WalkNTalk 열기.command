@@ -9,7 +9,7 @@ PORT=8080
 lsof -ti:$PORT | xargs kill -9 2>/dev/null
 
 # Python HTTP 서버 시작 (백그라운드)
-python3 -m http.server $PORT &
+python3 -m http.server $PORT --bind 127.0.0.1 &
 SERVER_PID=$!
 
 # 서버 준비 대기

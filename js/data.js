@@ -114,7 +114,10 @@ const COUNTRY_FLAGS = {
 };
 
 function getCityId(cityName) {
-  return cityName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  return cityName
+    .normalize('NFD').replace(/[̀-ͯ]/g, '') // 악센트 제거 (Český → Cesky)
+    .replace(/ø/gi, 'o')                               // 분해되지 않는 문자 (Helsingør)
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
 
 // 도시를 추가하려면 아래 목록에 새 항목을 추가하세요.
